@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #D4A853;
+  --gold-light: #F0D48A;
+  --gold-dark: #B8860B;
+  --emerald: #0A6847;
+  --emerald-dark: #064E35;
+  --cream: #FFF8E7;
+  --deep-green: #032D1F;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(170deg, #010D08 0%, var(--deep-green) 30%, var(--emerald-dark) 60%, var(--emerald) 100%);
+  font-family: 'Amiri', serif;
+  overflow-x: hidden;
+  direction: rtl;
+}

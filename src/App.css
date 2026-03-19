@@ -1,0 +1,241 @@
+/* ===== Layout ===== */
+.app {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 300px;
+  width: 100%;
+  max-width: 750px;
+}
+
+/* ===== Stars ===== */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: var(--gold-light);
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ===== Particles ===== */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rise 6s ease-in infinite;
+}
+
+@keyframes rise {
+  0% { bottom: -10px; opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.3; }
+  100% { bottom: 110%; opacity: 0; }
+}
+
+/* ===== Lanterns ===== */
+.lanterns {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lantern {
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.lantern:nth-child(2) { animation-delay: -1s; animation-duration: 3.5s; }
+.lantern:nth-child(3) { animation-delay: -2s; animation-duration: 2.8s; }
+.lantern:nth-child(4) { animation-delay: -0.5s; animation-duration: 3.2s; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* ===== Crescent ===== */
+.crescent-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.crescent-glow {
+  position: absolute;
+  top: -20px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(212,168,83,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.crescent-svg {
+  width: 130px;
+  height: 130px;
+  filter: drop-shadow(0 0 25px rgba(212,168,83,0.5));
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== Typography ===== */
+.main-text {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.eid-title {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(48px, 10vw, 80px);
+  font-weight: 700;
+  color: var(--gold-light);
+  text-shadow: 0 3px 15px rgba(212,168,83,0.4), 0 0 60px rgba(212,168,83,0.15);
+  line-height: 1.3;
+  letter-spacing: 2px;
+}
+
+.eid-subtitle {
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(24px, 5vw, 38px);
+  color: var(--cream);
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+/* ===== Divider ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px auto;
+  width: min(400px, 80vw);
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-diamond {
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ===== Family Section ===== */
+.family-section {
+  text-align: center;
+  padding: 0 30px;
+}
+
+.family-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(28px, 6vw, 38px);
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(212,168,83,0.3);
+}
+
+.greeting-text {
+  font-family: 'Scheherazade New', serif;
+  font-size: clamp(20px, 4vw, 26px);
+  color: var(--cream);
+  line-height: 2;
+  opacity: 0.92;
+}
+
+/* ===== Bottom Dua ===== */
+.bottom-dua {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(16px, 3.5vw, 20px);
+  color: rgba(255,248,231,0.7);
+  line-height: 2;
+  padding: 0 40px;
+}
+
+/* ===== Mosque ===== */
+.mosque-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.mosque-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, rgba(212,168,83,0.08) 0%, transparent 100%);
+}
+
+/* ===== Fade-in Animation ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .lanterns { display: none; }
+  .content { padding: 30px 15px 250px; }
+  .mosque-area { height: 200px; }
+}
