@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد مبارك سعيد - عائلة الشلياح</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #D4A853;
+    --gold-light: #F0D48A;
+    --gold-dark: #B8860B;
+    --emerald: #0A6847;
+    --emerald-dark: #064E35;
+    --cream: #FFF8E7;
+    --deep-green: #032D1F;
+    --white: #FFFFFF;
+  }
+
+  body {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1a1a;
+    font-family: 'Amiri', serif;
+    overflow: hidden;
+  }
+
+  .poster {
+    width: 700px;
+    height: 980px;
+    background: linear-gradient(170deg, var(--deep-green) 0%, var(--emerald-dark) 40%, var(--emerald) 100%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+  }
+
+  /* Geometric Islamic pattern overlay */
+  .pattern-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 48px, var(--gold) 48px, var(--gold) 49px),
+      repeating-linear-gradient(90deg, transparent, transparent 48px, var(--gold) 48px, var(--gold) 49px),
+      repeating-linear-gradient(45deg, transparent, transparent 34px, var(--gold-light) 34px, var(--gold-light) 35px),
+      repeating-linear-gradient(-45deg, transparent, transparent 34px, var(--gold-light) 34px, var(--gold-light) 35px);
+  }
+
+  /* Golden border frame */
+  .border-frame {
+    position: absolute;
+    inset: 16px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+
+  .border-frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212, 168, 83, 0.4);
+    border-radius: 8px;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+  }
+
+  .corner svg { width: 100%; height: 100%; }
+
+  .corner-tl { top: 24px; left: 24px; }
+  .corner-tr { top: 24px; right: 24px; transform: scaleX(-1); }
+  .corner-bl { bottom: 24px; left: 24px; transform: scaleY(-1); }
+  .corner-br { bottom: 24px; right: 24px; transform: scale(-1, -1); }
+
+  /* Top crescent and star */
+  .crescent-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    z-index: 2;
+  }
+
+  .crescent-glow {
+    position: absolute;
+    top: 20px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(212,168,83,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .crescent-svg {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 20px rgba(212,168,83,0.5));
+    animation: gentleFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Lanterns */
+  .lanterns {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .lantern {
+    position: absolute;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  .lantern:nth-child(2) { animation-delay: -1s; animation-duration: 3.5s; }
+  .lantern:nth-child(3) { animation-delay: -2s; animation-duration: 2.8s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  .lantern-left { left: 40px; top: 40px; }
+  .lantern-right { right: 40px; top: 55px; }
+  .lantern-center-left { left: 150px; top: 15px; }
+
+  /* Main text area */
+  .main-text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .eid-title {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow: 0 3px 15px rgba(212,168,83,0.4), 0 0 40px rgba(212,168,83,0.15);
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+
+  .eid-subtitle {
+    font-family: 'Scheherazade New', serif;
+    font-size: 36px;
+    color: var(--cream);
+    margin-top: 6px;
+    opacity: 0.9;
+    font-weight: 400;
+  }
+
+  /* Decorative divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px auto;
+    width: 400px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .divider-diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* Family greeting */
+  .family-section {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 0 50px;
+  }
+
+  .family-name {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 34px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(212,168,83,0.3);
+  }
+
+  .greeting-text {
+    font-family: 'Scheherazade New', serif;
+    font-size: 24px;
+    color: var(--cream);
+    line-height: 1.9;
+    opacity: 0.92;
+  }
+
+  /* Mosque silhouette */
+  .mosque-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 280px;
+    z-index: 2;
+  }
+
+  .mosque-glow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(212,168,83,0.08) 0%, transparent 100%);
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  .star:nth-child(1) { top: 8%; left: 12%; animation-delay: 0s; }
+  .star:nth-child(2) { top: 5%; left: 30%; animation-delay: 0.5s; width: 2px; height: 2px; }
+  .star:nth-child(3) { top: 12%; right: 15%; animation-delay: 1s; }
+  .star:nth-child(4) { top: 3%; right: 35%; animation-delay: 1.5s; width: 2px; height: 2px; }
+  .star:nth-child(5) { top: 15%; left: 50%; animation-delay: 0.3s; width: 2px; height: 2px; }
+  .star:nth-child(6) { top: 20%; left: 75%; animation-delay: 0.8s; }
+  .star:nth-child(7) { top: 7%; left: 65%; animation-delay: 1.2s; width: 2px; height: 2px; }
+  .star:nth-child(8) { top: 18%; left: 25%; animation-delay: 0.6s; }
+  .star:nth-child(9) { top: 25%; right: 20%; animation-delay: 1.8s; width: 2px; height: 2px; }
+  .star:nth-child(10) { top: 10%; right: 50%; animation-delay: 0.9s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Bottom dua */
+  .bottom-dua {
+    position: absolute;
+    bottom: 200px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 4;
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: rgba(255,248,231,0.7);
+    line-height: 1.8;
+    padding: 0 60px;
+  }
+
+  /* Sparkle particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise 6s ease-in infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 25%; animation-delay: 1s; }
+  .particle:nth-child(3) { left: 40%; animation-delay: 2s; }
+  .particle:nth-child(4) { left: 55%; animation-delay: 3s; }
+  .particle:nth-child(5) { left: 70%; animation-delay: 4s; }
+  .particle:nth-child(6) { left: 85%; animation-delay: 5s; }
+  .particle:nth-child(7) { left: 15%; animation-delay: 0.5s; }
+  .particle:nth-child(8) { left: 60%; animation-delay: 2.5s; }
+
+  @keyframes rise {
+    0% { bottom: -10px; opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.4; }
+    100% { bottom: 100%; opacity: 0; }
+  }
+
+  @media print {
+    body { background: white; }
+    .poster { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <!-- Background pattern -->
+  <div class="pattern-overlay"></div>
+
+  <!-- Stars -->
+  <div class="stars">
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div>
+  </div>
+
+  <!-- Rising particles -->
+  <div class="particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- Golden border -->
+  <div class="border-frame"></div>
+
+  <!-- Corner ornaments -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 5 L5 35 Q5 5 35 5 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+      <path d="M8 8 L8 28 Q8 8 28 8" fill="none" stroke="#D4A853" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="2" fill="#D4A853" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 5 L5 35 Q5 5 35 5 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+      <path d="M8 8 L8 28 Q8 8 28 8" fill="none" stroke="#D4A853" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="2" fill="#D4A853" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 5 L5 35 Q5 5 35 5 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+      <path d="M8 8 L8 28 Q8 8 28 8" fill="none" stroke="#D4A853" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="2" fill="#D4A853" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 5 L5 35 Q5 5 35 5 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+      <path d="M8 8 L8 28 Q8 8 28 8" fill="none" stroke="#D4A853" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="2" fill="#D4A853" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <!-- Lanterns -->
+  <div class="lanterns">
+    <div class="lantern lantern-left">
+      <svg width="50" height="130" viewBox="0 0 50 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="25" y1="0" x2="25" y2="30" stroke="#D4A853" stroke-width="1"/>
+        <ellipse cx="25" cy="28" rx="3" ry="4" fill="#D4A853"/>
+        <path d="M12 35 Q12 28 25 28 Q38 28 38 35 L38 85 Q38 100 25 100 Q12 100 12 85 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+        <path d="M16 35 Q16 30 25 30 Q34 30 34 35 L34 83 Q34 96 25 96 Q16 96 16 83 Z" fill="rgba(212,168,83,0.1)"/>
+        <line x1="25" y1="35" x2="25" y2="95" stroke="#D4A853" stroke-width="0.5" opacity="0.5"/>
+        <line x1="15" y1="55" x2="35" y2="55" stroke="#D4A853" stroke-width="0.5" opacity="0.4"/>
+        <line x1="15" y1="75" x2="35" y2="75" stroke="#D4A853" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="25" cy="65" r="4" fill="rgba(240,212,138,0.3)" stroke="#D4A853" stroke-width="0.5"/>
+        <ellipse cx="25" cy="103" rx="6" ry="3" fill="#D4A853" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="lantern lantern-right">
+      <svg width="45" height="120" viewBox="0 0 45 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="22" y1="0" x2="22" y2="25" stroke="#D4A853" stroke-width="1"/>
+        <ellipse cx="22" cy="24" rx="3" ry="3" fill="#D4A853"/>
+        <path d="M8 30 Q8 24 22 24 Q36 24 36 30 L34 80 Q34 92 22 92 Q10 92 10 80 Z" fill="none" stroke="#D4A853" stroke-width="1.5"/>
+        <path d="M12 30 Q12 26 22 26 Q32 26 32 30 L30 78 Q30 88 22 88 Q14 88 14 78 Z" fill="rgba(212,168,83,0.08)"/>
+        <path d="M15 45 L29 45 M15 60 L29 60 M15 75 L29 75" stroke="#D4A853" stroke-width="0.4" opacity="0.4"/>
+        <circle cx="22" cy="55" r="3" fill="rgba(240,212,138,0.25)" stroke="#D4A853" stroke-width="0.5"/>
+        <ellipse cx="22" cy="95" rx="5" ry="3" fill="#D4A853" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="lantern lantern-center-left">
+      <svg width="35" height="100" viewBox="0 0 35 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="17" y1="0" x2="17" y2="22" stroke="#D4A853" stroke-width="0.8"/>
+        <ellipse cx="17" cy="21" rx="2" ry="3" fill="#D4A853"/>
+        <path d="M7 26 Q7 21 17 21 Q27 21 27 26 L27 68 Q27 78 17 78 Q7 78 7 68 Z" fill="none" stroke="#D4A853" stroke-width="1.2"/>
+        <path d="M10 26 Q10 23 17 23 Q24 23 24 26 L24 66 Q24 74 17 74 Q10 74 10 66 Z" fill="rgba(212,168,83,0.06)"/>
+        <circle cx="17" cy="48" r="3" fill="rgba(240,212,138,0.2)" stroke="#D4A853" stroke-width="0.5"/>
+        <ellipse cx="17" cy="80" rx="4" ry="2" fill="#D4A853" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Crescent and star -->
+  <div class="crescent-area">
+    <div class="crescent-glow"></div>
+    <svg class="crescent-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#F0D48A"/>
+          <stop offset="50%" style="stop-color:#D4A853"/>
+          <stop offset="100%" style="stop-color:#B8860B"/>
+        </linearGradient>
+      </defs>
+      <!-- Crescent -->
+      <path d="M60 10 A50 50 0 1 0 60 110 A35 35 0 1 1 60 10" fill="url(#goldGrad)"/>
+      <!-- Star -->
+      <polygon points="90,35 93,44 102,44 95,50 97,59 90,53 83,59 85,50 78,44 87,44" fill="url(#goldGrad)"/>
+    </svg>
+  </div>
+
+  <!-- Main Eid text -->
+  <div class="main-text">
+    <div class="eid-title">عيد مبارك سعيد</div>
+    <div class="eid-subtitle">تقبّل الله منّا ومنكم</div>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Family greeting -->
+  <div class="family-section">
+    <div class="family-name">عائلة الشلياح </div>
+    <div class="greeting-text">
+      تتمنى لكم عيداً مباركاً سعيداً
+      <br>
+      أعاده الله عليكم وعلى أحبابكم
+      <br>
+      بالخير واليُمن والبركات
+    </div>
+  </div>
+
+  <!-- Divider 2 -->
+  <div class="divider" style="margin-top: 24px; margin-bottom: 20px;">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Bottom dua -->
+  <div class="bottom-dua">
+    كل عام وأنتم بخير
+    <br>
+    اللهم أعِدْه علينا أعواماً عديدة وأزمنة مديدة
+  </div>
+
+  <!-- Mosque silhouette -->
+  <div class="mosque-area">
+    <div class="mosque-glow"></div>
+    <svg width="100%" height="280" viewBox="0 0 700 280" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main mosque dome -->
+      <path d="M250 280 L250 180 Q250 120 350 100 Q450 120 450 180 L450 280" fill="rgba(2,30,15,0.6)" stroke="rgba(212,168,83,0.3)" stroke-width="1"/>
+      <!-- Central dome -->
+      <ellipse cx="350" cy="120" rx="60" ry="30" fill="rgba(2,30,15,0.5)" stroke="rgba(212,168,83,0.25)" stroke-width="1"/>
+      <!-- Left minaret -->
+      <rect x="180" y="100" width="22" height="180" fill="rgba(2,30,15,0.6)" stroke="rgba(212,168,83,0.25)" stroke-width="0.8"/>
+      <path d="M180 100 Q191 70 202 100" fill="rgba(2,30,15,0.5)" stroke="rgba(212,168,83,0.25)" stroke-width="0.8"/>
+      <circle cx="191" cy="75" r="3" fill="rgba(212,168,83,0.4)"/>
+      <!-- Right minaret -->
+      <rect x="498" y="100" width="22" height="180" fill="rgba(2,30,15,0.6)" stroke="rgba(212,168,83,0.25)" stroke-width="0.8"/>
+      <path d="M498 100 Q509 70 520 100" fill="rgba(2,30,15,0.5)" stroke="rgba(212,168,83,0.25)" stroke-width="0.8"/>
+      <circle cx="509" cy="75" r="3" fill="rgba(212,168,83,0.4)"/>
+      <!-- Small dome left -->
+      <path d="M220 280 L220 200 Q220 175 270 165 Q310 175 310 200 L310 280" fill="rgba(2,30,15,0.45)" stroke="rgba(212,168,83,0.2)" stroke-width="0.8"/>
+      <!-- Small dome right -->
+      <path d="M390 280 L390 200 Q390 175 440 165 Q480 175 480 200 L480 280" fill="rgba(2,30,15,0.45)" stroke="rgba(212,168,83,0.2)" stroke-width="0.8"/>
+      <!-- Door arch -->
+      <path d="M325 280 L325 210 Q325 190 350 185 Q375 190 375 210 L375 280" fill="rgba(212,168,83,0.06)" stroke="rgba(212,168,83,0.2)" stroke-width="0.8"/>
+      <!-- Far left building -->
+      <rect x="80" y="200" width="80" height="80" fill="rgba(2,30,15,0.35)"/>
+      <path d="M80 200 Q120 180 160 200" fill="rgba(2,30,15,0.3)" stroke="rgba(212,168,83,0.15)" stroke-width="0.5"/>
+      <!-- Far right building -->
+      <rect x="540" y="210" width="80" height="70" fill="rgba(2,30,15,0.35)"/>
+      <path d="M540 210 Q580 190 620 210" fill="rgba(2,30,15,0.3)" stroke="rgba(212,168,83,0.15)" stroke-width="0.5"/>
+      <!-- Ground line -->
+      <rect x="0" y="270" width="700" height="10" fill="rgba(2,30,15,0.5)"/>
+    </svg>
+  </div>
+
+</div>
+
+</body>
+</html>
